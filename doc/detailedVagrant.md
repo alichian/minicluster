@@ -13,7 +13,8 @@ After the installation of :
 - libvirt-daemon-driver-network 
 - dnsmasq
 It is necessary to make the libvir daemon a stable process. In order
-to do this just enable and start the service responsible for it with the following commands :
+to do this just enable and start the service responsible for it with
+the following commands : 
 ```
 sudo systemctl enable libvirtd
 sudo systemctl start libvirtd
@@ -121,4 +122,4 @@ docker save -o test-job.tar test-job:latest
 vagrant ssh <workerX> -c "sudo k3s ctr images import /vagrant/test-job.tar" 
 ``` 
 
-Then it is possible 
+
