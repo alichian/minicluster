@@ -34,7 +34,22 @@ provider "helm" {
 }
 ```
 
-
+Note that despite this configuration can work when applied the first
+time, it can give errors when the laptop is restarted. Indeed, the
+`helm` provider availability is checked when the infrastructure is
+planned, but it could happen that the `control plane` is not yet
+running even if is _planned_ to become running, so the result is a
+*terraform* error at the *terraaform* planning. 
+It is interesting that, just because this error is thrown at planning
+stage, it is not possible to fix it with a clause `depends_on` because
+this last will just manage the application stage in order to perform
+the access to `helm` just after the creation of the `control plane`. 
+The cleanest way to resolve this *empasse* is to divide the
+infrastructure in two layer: 
+1. the main infrastructure that provide the VMs, volumes and the *K3s*
+   cluster
+2. the gitops layer that manage the `helm` provider and then the
+   *gitea* server and *Argo CD*
 
 ## Installation of gitea
 To allow *terraform* managing the creation of the gitea server, it is
