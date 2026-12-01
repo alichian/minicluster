@@ -35,3 +35,10 @@ provider "helm" {
 ```
 
 
+
+## Installation of gitea
+To allow *terraform* managing the creation of the gitea server, it is
+sufficient to write down a [gitea.tf](../tf-minicluster/gitea.tf)
+where the declaration of the needed resource is made explicit.
+
+
