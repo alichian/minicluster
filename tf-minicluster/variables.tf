@@ -3,7 +3,3 @@ resource "random_password" "k3stoken" {
   special = false
 }
 
-resource "random_password" "gitea_admin" {
-  length  = 24
-  special = false
-}

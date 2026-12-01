@@ -5,10 +5,6 @@ terraform {
       source  = "dmacvicar/libvirt"
       version = "~> 0.8.0"
     }
-	helm = {
-	  source = "hashicorp/helm"
-	  version = "~> 2.17"
-	}
   }
 }
 
@@ -19,14 +15,6 @@ terraform {
 provider "libvirt" {
   uri = "qemu:///session?socket=/run/user/1000/libvirt/virtqemud-sock"
 }
-
-# this is the helm provider specification
-provider "helm" {
-  kubernetes {
-	config_path = "~/.kube/minicluster.yaml"
-  }
-}
-
 
 # this is the map corresponding to one virtual machine
 # it ca be expanded easily 

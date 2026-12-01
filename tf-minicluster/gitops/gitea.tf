@@ -18,3 +18,8 @@ output "gitea_admin_password" {
   sensitive = true
 }
 
+resource "random_password" "gitea_admin" {
+  length  = 24
+  special = false
+}
+
