@@ -7,7 +7,7 @@ can help to evolve it toward the standard gold of an industrial
 product. Other similar tools exist but apparently *Argo CD* is the
 most natural choice when Kubernetes is concerned.
 
-In this project I use *Argo CD* to apply changes on the manifestos of
+In this project I use *Argo CD* to apply changes on the manifests of
 the *K3s* server that run the minicluster. This changes are uploaded
 as a git submission to a "repository of the truth" : just the core
 base of *Argo CD*.
@@ -56,7 +56,7 @@ To allow *terraform* managing the creation of the *gitea* server, it is
 sufficient to write down a [gitea.tf](../tf-minicluster/gitops/gitea.tf)
 where the declaration of the needed resource is made explicit, and a
 configuration file to tailoring the bundle to my need. This last takes
-the form of the manifesto
+the form of the manifest
 [gitea.yaml](../tf-minicluster/gitops/values/gitea.yaml) and it is
 possible to activate or not some features or some particular type of
 database. Indeed, in order to keep all the infrastructure as light as

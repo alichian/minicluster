@@ -203,7 +203,7 @@ the IP is correctly set, to build the environment variable
 
 Now that the *k3s* cluster is ready and active it is the time to
 start the services admin-slurm and nodes-slurm as it is done before
-with *vagrant*. With this aim we can look to the "manifestos" and
+with *vagrant*. With this aim we can look to the manifests and
 translated them in this new context where the shared directory is
 managed differently. 
 

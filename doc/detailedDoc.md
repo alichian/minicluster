@@ -166,7 +166,7 @@ do this, it necessary to :
    [admin.entrypoint.sh](..k8s/admin.entrypoint.sh) to recover the
    actual ${HOSTNAME};
 4. pass from the shared-data directory to a *ConfigMap* for
-   slurm.conf now recasted in the pod manifesto
+   slurm.conf now recasted in the pod manifest
    [slurm-conf.yaml](../k8s/slurm-conf.yaml)
 
 ### Further developpement 
