@@ -39,7 +39,7 @@ time, it can give errors when the laptop is restarted. Indeed, the
 `helm` provider availability is checked when the infrastructure is
 planned, but it could happen that the `control plane` is not yet
 running even if is _planned_ to become running, so the result is a
-*terraform* error at the *terraaform* planning. 
+*terraform* error at the *terraform* planning. 
 It is interesting that, just because this error is thrown at planning
 stage, it is not possible to fix it with a clause `depends_on` because
 this last will just manage the application stage in order to perform
@@ -51,9 +51,14 @@ infrastructure in two layer:
 2. the gitops layer that manage the `helm` provider and then the
    *gitea* server and *Argo CD*
 
-## Installation of gitea
-To allow *terraform* managing the creation of the gitea server, it is
-sufficient to write down a [gitea.tf](../tf-minicluster/gitea.tf)
-where the declaration of the needed resource is made explicit.
-
+## Installation of *gitea*
+To allow *terraform* managing the creation of the *gitea* server, it is
+sufficient to write down a [gitea.tf](../tf-minicluster/gitops/gitea.tf)
+where the declaration of the needed resource is made explicit, and a
+configuration file to tailoring the bundle to my need. This last takes
+the form of the manifesto
+[gitea.yaml](../tf-minicluster/gitops/values/gitea.yaml) and it is
+possible to activate or not some features or some particular type of
+database. Indeed, in order to keep all the infrastructure as light as
+possible, only the `SQLite` module is used. 
 
