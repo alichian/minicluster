@@ -1,4 +1,4 @@
-# Integration of ArgoCD
+# Integration of *Argo CD*
 
 *Argo CD* is an modern tool to manage in a declarative way the
 continuous delivery of Kubernetes cluster. It integrate many features
@@ -61,4 +61,19 @@ the form of the manifest
 possible to activate or not some features or some particular type of
 database. Indeed, in order to keep all the infrastructure as light as
 possible, only the `SQLite` module is used. 
+Another particularity of my approach, that depends on the fact that my 
+cluster is a local one and resides in a laptop, is related on how the
+*gitea* server is reachable from the browser of the host. Indeed I
+modified the */etc/hosts* file in my laptop adding:
+```
+<pannerID>    gitea.<pannerID>.nip.io argocd.<pannerID>.nip.io
+```
+in this way I can fake a DNS service for all my calls to *gitea* and
+*Argo CD* servers. 
+To conclude this part, I create a repository on *gitea* that will be a
+copy of this same *github* repository you are reading. When *Argo CD*
+will be activate to keep stable the minicluster it will point to the
+only interesting directory for the application :  [tf-minicluster/k3slurm/](../tf-minicluster/k3slum).
 
+
+<!-- ## Installation of ArgoCD -->
