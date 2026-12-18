@@ -1,0 +1,30 @@
+postgresql-ha:  { enabled: false }
+postgresql:     { enabled: false }
+valkey-cluster: { enabled: false }
+valkey:         { enabled: false }
+redis-cluster:  { enabled: false }
+
+gitea:
+  admin:
+    username: gitea_admin
+  config:
+    database: { DB_TYPE: sqlite3 }
+    session:  { PROVIDER: memory }
+    cache:    { ADAPTER: memory }
+    queue:    { TYPE: level }
+    server:
+      ROOT_URL: http://gitea.192.168.111.10.nip.io/
+
+persistence:
+  enabled: true
+  size: 5Gi
+  storageClass: local-path
+
+ingress:
+  enabled: true
+  className: traefik
+  hosts:
+    - host: gitea.192.168.111.10.nip.io
+      paths:
+        - path: /
+          pathType: Prefix
