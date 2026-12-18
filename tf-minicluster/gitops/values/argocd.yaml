@@ -1,0 +1,17 @@
+global:
+  domain: argocd.192.168.111.10.nip.io
+
+configs:
+  params:
+    server.insecure: true   # Traefik serves plain HTTP; without this it seems that it can give redirect loops
+
+server:
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+
+dex:
+  enabled: false              # no SSO needed, saves RAM
+notifications:
+  enabled: false
+
